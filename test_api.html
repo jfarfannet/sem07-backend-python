@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API de Productos - Documentación Interactiva</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+        }
+        .endpoint {
+            background-color: white;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .method {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 12px;
+        }
+        .get { background-color: #61affe; color: white; }
+        .post { background-color: #49cc90; color: white; }
+        .put { background-color: #fca130; color: white; }
+        .delete { background-color: #f93e3e; color: white; }
+        .path {
+            font-family: 'Courier New', monospace;
+            background-color: #f8f9fa;
+            padding: 8px 12px;
+            border-radius: 4px;
+            margin: 10px 0;
+            display: inline-block;
+        }
+        .example-request {
+            background-color: #ecf0f1;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            font-size: 12px;
+        }
+        .success {
+            border-left-color: #49cc90;
+        }
+        .info {
+            border-left-color: #61affe;
+        }
+        .warning {
+            border-left-color: #fca130;
+        }
+        .error {
+            border-left-color: #f93e3e;
+        }
+        .table-responsive {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            margin: 15px 0;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        .button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 14px;
+        }
+        .button:hover {
+            background-color: #2980b9;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>🚀 API de Productos - Documentación</h1>
+    
+    <div class="endpoint info">
+        <h3>ℹ️ Información de la API</h3>
+        <p><strong>URL Base:</strong> <code>http://localhost:5000</code></p>
+        <p><strong>Documentación Interactiva:</strong> <a href="/docs" target="_blank">Abrir Swagger UI</a></p>
+        <p><strong>Estado de la API:</strong> <code>/health</code></p>
+    </div>
+
+    <h2>📝 Endpoints Disponibles</h2>
+
+    <!-- GET ALL -->
+    <div class="endpoint info">
+        <div>
+            <span class="method get">GET</span>
+            <span class="path">/api/productos/</span>
+        </div>
+        <h4>Obtener todos los productos</h4>
+        <p>Retorna una lista de todos los productos registrados.</p>
+        <p><strong>Parámetros:</strong> Ninguno</p>
+        
+        <p><strong>Ejemplo con cURL:</strong></p>
+        <div class="example-request">
+curl http://localhost:5000/api/productos/
+        </div>
+        
+        <p><strong>Respuesta exitosa (200):</strong></p>
+        <div class="example-request">
+[
+  {
+    "id": 1,
+    "nombre": "Laptop",
+    "descripcion": "Laptop de alto rendimiento",
+    "precio": 999.99,
+    "stock": 10,
+    "fecha_creacion": "2026-05-05T10:30:00",
+    "fecha_actualizacion": "2026-05-05T10:30:00"
+  }
+]
+        </div>
+    </div>
+
+    <!-- GET BY ID -->
+    <div class="endpoint info">
+        <div>
+            <span class="method get">GET</span>
+            <span class="path">/api/productos/{id}</span>
+        </div>
+        <h4>Obtener un producto por ID</h4>
+        <p>Retorna los detalles de un producto específico.</p>
+        <p><strong>Parámetros:</strong></p>
+        <ul>
+            <li><code>id</code> (path, requerido): ID del producto</li>
+        </ul>
+        
+        <p><strong>Ejemplo con cURL:</strong></p>
+        <div class="example-request">
+curl http://localhost:5000/api/productos/1
+        </div>
+
+        <p><strong>Respuesta exitosa (200):</strong></p>
+        <div class="example-request">
+{
+  "id": 1,
+  "nombre": "Laptop",
+  "descripcion": "Laptop de alto rendimiento",
+  "precio": 999.99,
+  "stock": 10,
+  "fecha_creacion": "2026-05-05T10:30:00",
+  "fecha_actualizacion": "2026-05-05T10:30:00"
+}
+        </div>
+    </div>
+
+    <!-- CREATE -->
+    <div class="endpoint success">
+        <div>
+            <span class="method post">POST</span>
+            <span class="path">/api/productos/</span>
+        </div>
+        <h4>Crear un nuevo producto</h4>
+        <p>Crea un nuevo producto en la base de datos.</p>
+        <p><strong>Body (JSON):</strong></p>
+        <ul>
+            <li><code>nombre</code> (string, requerido): Nombre único del producto</li>
+            <li><code>descripcion</code> (string, opcional): Descripción del producto</li>
+            <li><code>precio</code> (number, requerido): Precio (debe ser positivo)</li>
+            <li><code>stock</code> (integer, requerido): Stock disponible (≥ 0)</li>
+        </ul>
+        
+        <p><strong>Ejemplo con cURL:</strong></p>
+        <div class="example-request">
+curl -X POST http://localhost:5000/api/productos/ \
+  -H "Content-Type: application/json" \
+  -d '{
+    "nombre": "Laptop",
+    "descripcion": "Laptop de alto rendimiento",
+    "precio": 999.99,
+    "stock": 10
+  }'
+        </div>
+
+        <p><strong>Respuesta exitosa (201):</strong></p>
+        <div class="example-request">
+{
+  "id": 1,
+  "nombre": "Laptop",
+  "descripcion": "Laptop de alto rendimiento",
+  "precio": 999.99,
+  "stock": 10,
+  "fecha_creacion": "2026-05-05T10:30:00",
+  "fecha_actualizacion": "2026-05-05T10:30:00"
+}
+        </div>
+    </div>
+
+    <!-- UPDATE -->
+    <div class="endpoint warning">
+        <div>
+            <span class="method put">PUT</span>
+            <span class="path">/api/productos/{id}</span>
+        </div>
+        <h4>Actualizar un producto</h4>
+        <p>Actualiza uno o más campos de un producto existente.</p>
+        <p><strong>Parámetros:</strong></p>
+        <ul>
+            <li><code>id</code> (path, requerido): ID del producto</li>
+        </ul>
+        <p><strong>Body (JSON, todos opcionales):</strong></p>
+        <ul>
+            <li><code>nombre</code> (string): Nombre único del producto</li>
+            <li><code>descripcion</code> (string): Descripción del producto</li>
+            <li><code>precio</code> (number): Precio (debe ser positivo)</li>
+            <li><code>stock</code> (integer): Stock disponible (≥ 0)</li>
+        </ul>
+        
+        <p><strong>Ejemplo con cURL:</strong></p>
+        <div class="example-request">
+curl -X PUT http://localhost:5000/api/productos/1 \
+  -H "Content-Type: application/json" \
+  -d '{
+    "nombre": "Laptop Pro",
+    "precio": 1299.99,
+    "stock": 8
+  }'
+        </div>
+
+        <p><strong>Respuesta exitosa (200):</strong></p>
+        <div class="example-request">
+{
+  "id": 1,
+  "nombre": "Laptop Pro",
+  "descripcion": "Laptop de alto rendimiento",
+  "precio": 1299.99,
+  "stock": 8,
+  "fecha_creacion": "2026-05-05T10:30:00",
+  "fecha_actualizacion": "2026-05-05T10:35:00"
+}
+        </div>
+    </div>
+
+    <!-- DELETE -->
+    <div class="endpoint error">
+        <div>
+            <span class="method delete">DELETE</span>
+            <span class="path">/api/productos/{id}</span>
+        </div>
+        <h4>Eliminar un producto</h4>
+        <p>Elimina un producto de la base de datos.</p>
+        <p><strong>Parámetros:</strong></p>
+        <ul>
+            <li><code>id</code> (path, requerido): ID del producto</li>
+        </ul>
+        
+        <p><strong>Ejemplo con cURL:</strong></p>
+        <div class="example-request">
+curl -X DELETE http://localhost:5000/api/productos/1
+        </div>
+
+        <p><strong>Respuesta exitosa (200):</strong></p>
+        <div class="example-request">
+{
+  "mensaje": "Producto con ID 1 eliminado exitosamente"
+}
+        </div>
+    </div>
+
+    <!-- STATUS -->
+    <div class="endpoint">
+        <div>
+            <span class="method get">GET</span>
+            <span class="path">/health</span>
+        </div>
+        <h4>Verificar el estado de la API</h4>
+        <p>Verifica que la API está funcionando correctamente.</p>
+        
+        <p><strong>Ejemplo con cURL:</strong></p>
+        <div class="example-request">
+curl http://localhost:5000/health
+        </div>
+
+        <p><strong>Respuesta exitosa (200):</strong></p>
+        <div class="example-request">
+{
+  "status": "ok",
+  "mensaje": "API funcionando correctamente"
+}
+        </div>
+    </div>
+
+    <h2>📊 Códigos de Estado HTTP</h2>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>200</strong></td>
+                    <td>OK - Operación exitosa</td>
+                </tr>
+                <tr>
+                    <td><strong>201</strong></td>
+                    <td>Created - Recurso creado exitosamente</td>
+                </tr>
+                <tr>
+                    <td><strong>400</strong></td>
+                    <td>Bad Request - Datos inválidos</td>
+                </tr>
+                <tr>
+                    <td><strong>404</strong></td>
+                    <td>Not Found - Recurso no encontrado</td>
+                </tr>
+                <tr>
+                    <td><strong>409</strong></td>
+                    <td>Conflict - El nombre del producto ya existe</td>
+                </tr>
+                <tr>
+                    <td><strong>500</strong></td>
+                    <td>Internal Server Error - Error en el servidor</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>✅ Validaciones</h2>
+    <ul>
+        <li><strong>Nombre:</strong> Requerido, único (no puede haber dos productos con el mismo nombre)</li>
+        <li><strong>Precio:</strong> Requerido, debe ser un número positivo (≥ 0)</li>
+        <li><strong>Stock:</strong> Requerido, debe ser un número entero no negativo (≥ 0)</li>
+        <li><strong>Descripción:</strong> Opcional</li>
+    </ul>
+
+    <h2>🔗 Estructura de Base de Datos</h2>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Campo</th>
+                    <th>Tipo</th>
+                    <th>Restricciones</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>id</code></td>
+                    <td>Integer</td>
+                    <td>PRIMARY KEY, AUTO_INCREMENT</td>
+                    <td>Identificador único</td>
+                </tr>
+                <tr>
+                    <td><code>nombre</code></td>
+                    <td>VARCHAR(100)</td>
+                    <td>NOT NULL, UNIQUE</td>
+                    <td>Nombre del producto</td>
+                </tr>
+                <tr>
+                    <td><code>descripcion</code></td>
+                    <td>TEXT</td>
+                    <td></td>
+                    <td>Descripción detallada</td>
+                </tr>
+                <tr>
+                    <td><code>precio</code></td>
+                    <td>FLOAT</td>
+                    <td>NOT NULL</td>
+                    <td>Precio del producto</td>
+                </tr>
+                <tr>
+                    <td><code>stock</code></td>
+                    <td>INTEGER</td>
+                    <td>NOT NULL, DEFAULT 0</td>
+                    <td>Cantidad disponible</td>
+                </tr>
+                <tr>
+                    <td><code>fecha_creacion</code></td>
+                    <td>DATETIME</td>
+                    <td>DEFAULT CURRENT_TIMESTAMP</td>
+                    <td>Fecha de creación</td>
+                </tr>
+                <tr>
+                    <td><code>fecha_actualizacion</code></td>
+                    <td>DATETIME</td>
+                    <td>DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP</td>
+                    <td>Última actualización</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
